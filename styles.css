@@ -1,0 +1,73 @@
+:root {
+  color: #172033;
+  background: #eef2ff;
+  font-family: Inter, "Noto Sans TC", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 20% 20%, #c7d2fe 0, transparent 35%),
+    radial-gradient(circle at 80% 80%, #a7f3d0 0, transparent 35%),
+    #eef2ff;
+}
+
+.card {
+  width: min(680px, calc(100% - 40px));
+  padding: clamp(32px, 8vw, 72px);
+  text-align: center;
+  border: 1px solid rgb(255 255 255 / 80%);
+  border-radius: 24px;
+  background: rgb(255 255 255 / 78%);
+  box-shadow: 0 24px 60px rgb(79 70 229 / 16%);
+  backdrop-filter: blur(12px);
+}
+
+.eyebrow {
+  color: #4f46e5;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+h1 {
+  margin: 12px 0 20px;
+  font-size: clamp(36px, 8vw, 64px);
+  line-height: 1.05;
+}
+
+.intro {
+  max-width: 520px;
+  margin: 0 auto 28px;
+  color: #526078;
+  line-height: 1.7;
+}
+
+button {
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 999px;
+  color: white;
+  background: #4f46e5;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgb(79 70 229 / 25%);
+}
+
+button:hover {
+  background: #4338ca;
+}
+
+#message {
+  min-height: 24px;
+  margin: 18px 0 0;
+  color: #047857;
+  font-weight: 700;
+}
