@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>界線小勇士 V1.7.4｜家長版</title><style>*{box-sizing:border-box}body{margin:0;background:#f5f1e5;color:#263e36;font:20px/1.65 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}h1{font-size:30px;margin:8px 0}h2{font-size:26px}button{font:inherit;color:inherit;background:white;border:2px solid #8ba69a;border-radius:16px;padding:14px 20px;cursor:pointer;text-align:left}button:hover,button:focus-visible{background:#e0efdf;outline:3px solid #446b56}nav,.actions{display:flex;gap:10px;flex-wrap:wrap}article{background:white;border-radius:24px;padding:24px;margin-top:18px;box-shadow:0 4px 20px #394d3810}.choices{display:grid;gap:12px}.art{background:linear-gradient(#d9eee8,#f5e5b9);border-radius:20px;text-align:center;font-size:76px;padding:18px;letter-spacing:12px}.note{font-size:15px;color:#52645c}.feedback{background:#edf4e8;padding:18px;border-radius:16px}button.primary{background:#38654f;color:white}#help{border-color:#a97a4c}pre{white-space:pre-wrap;font:inherit} @media(max-width:500px){main{padding:12px}article{padding:16px}.art{font-size:52px}}.listen{background:#e1f0ff;border-color:#527da1;min-width:68px;text-align:center;font-size:26px}.choiceRow{display:flex;gap:8px;align-items:stretch}.choiceRow>button:last-child{flex:1}.resource{padding:12px;background:#f1f5ed;border-radius:12px;margin:12px 0}a{color:#225c83} body{background:#f4f5eb;color:#183e37;font-family:system-ui,"Microsoft JhengHei",sans-serif}
+main{max-width:800px}header{gap:4px}h1{font-size:clamp(18px,4vw,27px)}header button,.actions button{font-size:17px;padding:8px 12px;min-height:46px}
+article{margin:10px 0;border:1px solid #dce6db;box-shadow:0 6px 20px #1443350d}
+h2,h3,p{margin:12px 0}h2{line-height:1.35}h3{font-size:21px;color:#236256}
+button{touch-action:manipulation;padding:12px 16px;border-color:#9bb9ae;font-weight:600}
+button.primary{background:#116554}button.primary:hover{background:#07493e}
+.listen{background:#dcf0ff;border-color:#4380a9;padding:8px;font-size:22px;min-width:58px}
+.art{font-size:48px;padding:8px;letter-spacing:3px;margin:12px 0}
+#notice,#help{background:#fff1cc;color:#613c12}#notice{padding:10px 15px;border-radius:12px;font-size:16px}
+.actions{align-items:center;gap:7px}.actions #help{margin-left:auto}
+small,.note{font-size:16px}.choices{margin-top:14px}
+.step{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#35655a;font-size:16px;margin-top:14px}
+.step span{font-size:27px}.step b{flex:1}#story{white-space:pre-line;font-size:22px}
+textarea{border:1px solid #64897a;border-radius:10px;padding:10px}summary{cursor:pointer}
+@media(max-width:520px){main{padding:9px}article{padding:14px}h2{font-size:23px}button{padding:10px}.art{font-size:38px}.step span{font-size:20px}#story{font-size:20px}.choices{gap:9px}}
+button[aria-pressed=true]{background:#d9efdf;border-color:#21664f}summary{padding:12px 0;color:#14584c}</style><main><header><h1>🛡️ 界線小勇士 V1.7.4｜家長版</h1><button onclick="home()">首頁</button></header><p>同一個事件，三種視角，一個共同目標。</p><div id="app"></div><p class="note">合成情境｜請勿輸入個資。</p></main><script>const data=[["廁所隱私王國", "🚪 🐰 🦊", "小狐狸想從廁所隔間門下的縫隙偷看同學，還叫你一起看。"], ["下課遊戲大挑戰", "🏫 🐻 🐰", "同學想拉別人的褲子，說這樣很好笑。"], ["我的身體保護罩", "🛡️ 🐰 🐻", "小熊問你要不要看他的私人部位。"], ["玩笑還是越界", "⚽ 🦊 🐻", "朋友起鬨，要你做讓別人身體不舒服的動作。"], ["勇敢求助任務", "🏫 🐰 🦉", "有人碰你的身體，讓你不舒服。你找的第一位大人沒有幫忙。"], ["重新學會尊重", "🌳 🐻 🐰", "同學拉扯你的衣物，你很生氣，想拉回去。"]];
+let idx=0,mode;const app=document.querySelector('#app');
+function resetView(){window.scrollTo(0,0)}
+const adult=[[null, null, null, null, null, null, "和孩子練習敲門、等待、不偷看，遇到偷看立即找大人。問：有人偷看時，可以找誰？", 3], [null, null, null, null, null, null, "立即制止，說「停！拉人衣服或褲子並不是遊戲。」練習放下雙手、退開，請大人協助。", 0], [null, null, null, null, null, null, "用正確身體名稱談隱私，說明換衣與如廁的空間；必要照護先說明並尊重孩子。", 1], [null, null, null, null, null, null, "角色扮演朋友起鬨，孩子練習說不、離開，並提出安全的新玩法。", 0], [null, null, null, null, null, null, "一起找出兩位可信任成人，練習說「我需要幫忙」。承諾認真聽，不責怪孩子沒有反抗。", 2], [null, null, null, null, null, null, "練習停手、退開、找大人。家長先示範接住生氣，再練習不報復的做法。", 2]];
+const resources=[['親子天下｜安定教養學 EP.63：如何教孩子建立身體界線？（19分鐘）','https://podcasts.apple.com/tw/podcast/id1502958418?i=1000663477092','聽完練習尊重拒絕與身體界線。'],['信誼｜升級父母力 EP.91：性教育從小開始','https://parents.hsin-yi.org.tw/Library/Article/33122','黃之盈心理師談自然開啟性教育及尊重他人。'],['醍醐WAY｜諶淑婷：身體自主教育（影音訪談）','https://www.youtube.com/watch?v=TxW0G_xksoQ','可先看 24:40 起，練習讓孩子願意說出心裡話。'],['兒福聯盟 Podcast｜孩子那麼小，性教育還能怎麼教？（51分鐘）','https://metacast.app/podcast/er-fu-lian-meng-podcast/wwfuqBys/zhe-yao-wo-zen-mo-jiao-xiao-hai-ep04-hai-zi-na-mo-xiao-xing-jiao-yu-huan-neng-zen-mo-jiao-ft-bu-xiao/MSlhdq1i','可先聽 21:04 身體自主權，或 47:58 如廁與洗澡界線。']];
+const family=[
+['如果門關著，你希望我怎麼做？','在小便斗前，眼睛看前方。隔間門關著，不從縫隙看。用空房門練習。大人敲門，孩子說「等一下」，大人留在門外。下次洗澡前也照做。'],
+['如果有人要拉別人的衣褲，你能怎麼制止？','大人只用說的模擬起鬨，不真的拉扯。孩子練習說「停！拉人衣服或褲子並不是遊戲。」若不安全，直接退開找大人。'],
+['換衣服時，你希望誰在外面等？','約好換衣前先敲門。需要幫忙時，先說明會碰哪裡，等孩子回應。孩子不舒服就先停下來聽。'],
+['朋友說不敢搔癢就不勇敢，你會怎麼說？','只用說的，別真的搔癢。孩子可說「我不玩這個，來傳球吧」。大人示範聽見拒絕就停。'],
+['如果我沒聽懂，還有誰能陪你？','讓孩子指出兩位大人。練一句「我需要你陪我」。大人回答「我在，沒說不也不是你的錯」。'],
+['被拉衣服很生氣，手想拉回去的時候怎麼辦？','大人握拳再鬆開，退一步，說「我很生氣，請陪我」。讓孩子挑一句自己說得出口的話。']];
+const support=[
+['有人從門底下偷看。我明天不敢去上廁所。','你確定嗎？門不是關好了嗎？','謝謝你告訴我。被偷看不是你的錯。我陪你找能安心上廁所的地方，好嗎？','追問門有沒有關，可能讓孩子覺得自己沒保護好自己。','孩子想先解決的是下一次上廁所的擔心。','我怕全班都知道。','我會私下找能幫忙的大人，不在班群談。今天我們一起問學校，明天誰能陪你去。'],
+['有人拉我的褲子，大家都在笑。','你當時也在笑，應該還好吧？','那時候一定很不好受。你有沒有哪裡痛？想先整理衣服，還是要我陪你坐一下？','緊張時也可能笑。用笑聲判斷感受，容易讓孩子不敢再說。','先確認有沒有受傷，讓孩子選擇眼前需要的照顧。','我不想明天下課又遇到他。','我陪你跟學校說，先安排下課能去的安全地方和能找的大人。有受傷，我們先去看醫生。'],
+['他一直叫我看他的私密部位。我嚇得沒有動。','你為什麼不趕快走？','嚇到動不了也沒關係。不是你的錯。你現在離開那個地方了嗎？我陪著你。','人在害怕時可能僵住，孩子不需要為沒能離開負責。','先確認安全，也讓孩子知道自己沒有做錯。','我不想再把看到的事說一次。','你不用演給我看。我會把你已經告訴我的事私下告訴能幫忙的大人，先跟你說接下來會怎麼做。'],
+['他們按著我搔癢。我笑了，可是我很怕。','大家只是逗你，下次別理他們。','我相信你。笑了也可以不喜歡。現在想要一點空間，還是想讓我陪你？','把害怕說成玩笑，可能讓孩子懷疑自己的感受。','相信孩子的感受，連安慰時要不要靠近也讓孩子選。','我怕他們說我掃興。','讓別人開心不是你的責任。我會請學校協助停止這些碰觸，和你確認下課找得到誰。'],
+['我跟大人說有人碰我，沒有人理我。','那你再去跟他說清楚一點。','謝謝你又說了一次。我在聽，沒有人幫忙不是你的錯。我現在就陪你找能保護你的人。','讓孩子自己再去說，會把求助的責任留給孩子。','先接手保護，避免孩子獨自重複求助。','要是他們還是不信呢？','我會陪著你，換一位能處理的大人，直到有人接手。你不必一遍遍證明。'],
+['他先扯我衣服，我拉了回去。現在我還是怕。','你也拉他，就算扯平了。','被拉很不好受，我先看看你有沒有受傷。你值得被保護。等你安心，我們再談拉回去的事。','反擊不會抵銷先前受到的傷害，兩件事都需要處理。','先保護孩子，再分開談受到傷害和反擊的行為。','我現在不想跟他和好。','不用急著和好。我會請學校分開照顧你們。等你想練習，我陪你試試退開、找大人。']
+];
+function caregiver(){
+ const a=support[idx],order=idx%2?[1,0]:[0,1];
+ return `<section class="resource"><h3>孩子遇到越界，家長怎麼接話？</h3><p>孩子說「${a[0]}」</p><p>先用自己的話說一句，再試選一種回應，看看孩子可能怎麼接話。</p><div class="choices">${order.map(j=>`<button onclick="respond(${j},this)">${a[1+j]}</button>`).join('')}</div><div id="response" aria-live="polite"></div><p class="note">真實事件請先確保安全，必要時就醫，立即聯繫學校或適當的保護窗口。不要要求重演、對質或保密。</p></section>`
+}
+function respond(j,btn){
+ const a=support[idx],el=document.querySelector('#response');
+ btn.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn));
+ el.innerHTML=`<p>${a[3+j]}</p>${j?'':'<p>試著改說「'+a[2]+'」</p>'}<p><b>孩子接著說</b>「${a[5]}」</p><details><summary>先練習回答，再看陪伴做法</summary><p>「${a[6]}」</p></details>`;
+ el.scrollIntoView({block:'nearest'})
+}
+function parent(){let d=data[idx],a=adult[idx],r=resources[a[7]];app.innerHTML=`<article><button onclick="enter(mode)">情境選單</button><div class="art">🏠 🐻 🐰</div><h2>${d[0]}｜家長篇</h2>${caregiver()}<h3>親子共學與預防</h3><p>和孩子一起想想：${d[2]}</p><h3>先聽，再教</h3><p>「謝謝你告訴我。」等孩子準備好，再問「${family[idx][0]}」</p><p class="feedback">問孩子「如果是你，明天再遇到這件事，會擔心什麼？我們能怎麼做，讓人安心一點？」可以只談故事，不必分享自己的經歷。隔天換個情境，先等孩子自己想做法。</p><h3>今天一起練習</h3><p>${a[6]}</p><p>${idx<2?'偷看或拉扯衣褲都不是遊戲。先制止，若不安全就直接離開求助。':'遇到危險，直接離開求助。'}</p><h3>家長延伸聆聽（選讀）</h3><div class="resource"><a href="${r[1]}" target="_blank" rel="noopener noreferrer">🎧 ${r[0]}</a><p>${r[2]}</p><small>外部資源，需網路；建議家長先自行聆聽。</small></div><h3>聽完就試，沒開連結也能做</h3><p class="feedback">${family[idx][1]}</p><p>不羞辱、不要求孩子報復或強迫道歉、原諒或和解。若孩子揭露真實事件，先確認安全，聯繫適當的學校或專業窗口。</p><button onclick="enter(mode)">完成共學</button></article>`}function home(){enter('家長')}function enter(){resetView();mode='家長';app.innerHTML=`<article><section class="feedback"><b>為什麼需要性平通報？</b><p>聽到「性平通報」，您可能很緊張。學校知悉疑似校園性別事件就要依法通報，讓負責人員及早確認孩子是否安全、需要哪些協助。通報不代表事件已經查證，也不等於孩子被記過或被認定有錯。</p><p>如果您擔心孩子被貼標籤，可以詢問哪些人能接觸資料、紀錄如何使用。雙方說法不同時，您可以向學校補充所知的經過。先聽孩子說，別急著認定有人誣告，也不用讓孩子當面對質。</p></section><h2>家長篇｜選擇情境</h2><div class="choices">${data.map((d,i)=>`<button onclick="show(${i})">${d[0]}</button>`).join('')}</div></article>`;}function show(i){idx=i;resetView();parent()}
+home();</script></html>

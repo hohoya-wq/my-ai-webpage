@@ -1,0 +1,179 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>界線小勇士 V1.7.4｜學生版</title><style>*{box-sizing:border-box}body{margin:0;background:#f5f1e5;color:#263e36;font:20px/1.65 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}h1{font-size:30px;margin:8px 0}h2{font-size:26px}button{font:inherit;color:inherit;background:white;border:2px solid #8ba69a;border-radius:16px;padding:14px 20px;cursor:pointer;text-align:left}button:hover,button:focus-visible{background:#e0efdf;outline:3px solid #446b56}nav,.actions{display:flex;gap:10px;flex-wrap:wrap}article{background:white;border-radius:24px;padding:24px;margin-top:18px;box-shadow:0 4px 20px #394d3810}.choices{display:grid;gap:12px}.art{background:linear-gradient(#d9eee8,#f5e5b9);border-radius:20px;text-align:center;font-size:76px;padding:18px;letter-spacing:12px}.note{font-size:15px;color:#52645c}.feedback{background:#edf4e8;padding:18px;border-radius:16px}button.primary{background:#38654f;color:white}#help{border-color:#a97a4c}pre{white-space:pre-wrap;font:inherit} @media(max-width:500px){main{padding:12px}article{padding:16px}.art{font-size:52px}}.listen{background:#e1f0ff;border-color:#527da1;min-width:68px;text-align:center;font-size:26px}.choiceRow{display:flex;gap:8px;align-items:stretch}.choiceRow>button:last-child{flex:1}.resource{padding:12px;background:#f1f5ed;border-radius:12px;margin:12px 0}a{color:#225c83} body{background:#f4f5eb;color:#183e37;font-family:system-ui,"Microsoft JhengHei",sans-serif}
+main{max-width:800px}header{gap:4px}h1{font-size:clamp(18px,4vw,27px)}header button,.actions button{font-size:17px;padding:8px 12px;min-height:46px}
+article{margin:10px 0;border:1px solid #dce6db;box-shadow:0 6px 20px #1443350d}
+h2,h3,p{margin:12px 0}h2{line-height:1.35}h3{font-size:21px;color:#236256}
+button{touch-action:manipulation;padding:12px 16px;border-color:#9bb9ae;font-weight:600}
+button.primary{background:#116554}button.primary:hover{background:#07493e}
+.listen{background:#dcf0ff;border-color:#4380a9;padding:8px;font-size:22px;min-width:58px}
+.art{font-size:48px;padding:8px;letter-spacing:3px;margin:12px 0}
+#notice,#help{background:#fff1cc;color:#613c12}#notice{padding:10px 15px;border-radius:12px;font-size:16px}
+.actions{align-items:center;gap:7px}.actions #help{margin-left:auto}
+small,.note{font-size:16px}.choices{margin-top:14px}
+.step{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#35655a;font-size:16px;margin-top:14px}
+.step span{font-size:27px}.step b{flex:1}#story{white-space:pre-line;font-size:22px}
+textarea{border:1px solid #64897a;border-radius:10px;padding:10px}summary{cursor:pointer}
+@media(max-width:520px){main{padding:9px}article{padding:14px}h2{font-size:23px}button{padding:10px}.art{font-size:38px}.step span{font-size:20px}#story{font-size:20px}.choices{gap:9px}}
+</style><main><header><h1>🛡️ 界線小勇士 V1.7.4｜學生版</h1><button onclick="home()">首頁</button></header><div id="notice" role="status" hidden></div><div id="app"></div><p class="note">請大人陪同試玩。合成情境｜請勿輸入個資。</p></main><script>const data=[["廁所隱私王國", "🚪 🐰 🦊", "小狐狸想從廁所隔間門下的縫隙偷看同學，還叫你一起看。", ["跟著去看。", "不看。安全時說「停！」，退開找老師。", "站在旁邊起鬨。"], 1, "上廁所需要隱私。", "停！不能偷看別人上廁所。"], ["下課遊戲大挑戰", "🏫 🐻 🐰", "同學想拉別人的褲子，說這樣很好笑。", ["跟著拉同學的褲子。", "在旁邊笑。", "不加入，安全時請他停止，或找老師。"], 2, "衣物和身體都需要尊重。", "停！拉人衣服或褲子並不是遊戲。"], ["我的身體保護罩", "🛡️ 🐰 🐻", "小熊問你要不要看他的私人部位。", ["說不用看，提醒他保護隱私。", "請其他同學一起來看。", "答應觀看。"], 0, "身體不羞恥，但私人部位需要隱私。", "我不看。我要去找老師幫忙。"], ["玩笑還是越界", "⚽ 🦊 🐻", "朋友起鬨，要你做讓別人身體不舒服的動作。", ["照做，大家才會喜歡我。", "拒絕加入，換個安全遊戲。", "請別人先做。"], 1, "大家笑了也不代表同意。", "我不玩這個，我們去玩球。"], ["勇敢求助任務", "🏫 🐰 🦉", "有人碰你的身體，讓你不舒服。你找的第一位大人沒有幫忙。", ["只能忍耐。", "自己找對方算帳。", "再找另一位信任的大人。"], 2, "你可以一直求助，直到有人幫忙。當時就算沒能說不，也不是你的錯。", "老師，我需要你的幫忙。"], ["重新學會尊重", "🌳 🐻 🐰", "同學拉扯你的衣物，你很生氣，想拉回去。", ["先離開，找老師幫忙。", "拉回去才公平。", "找朋友一起報復。"], 0, "生氣可以理解，但不需要用越界行為反擊。", "我不喜歡這樣，我要找老師。"]];
+const app=document.querySelector('#app'),done=new Set(),rate=1.08;
+let idx=0;
+const synth=window.speechSynthesis,notice=document.querySelector('#notice');
+let current=null,waiting='',timer,failed=false;
+function yating(){
+ try{return synth && window.SpeechSynthesisUtterance && synth.getVoices().find(v=>/^zh[-_]TW$/i.test(v.lang)&&/^Microsoft\s+Ya[ -]?ting\b/i.test(v.name))}
+ catch{return null}
+}
+function statusVoice(){
+ const v=yating();
+ notice.hidden=!!v&&!failed;
+ notice.textContent=(!v?'找不到 Microsoft Yating 臺灣華語。':'Microsoft Yating 播放失敗。')+'請大人確認裝置語音與連線，再按喇叭重試，或陪孩子朗讀。';
+ if(v&&waiting){const resume=waiting;waiting='';say(resume)}
+}
+function silence(){
+ clearTimeout(timer);waiting='';current=null;
+ try{synth?.cancel()}catch{}
+}
+function scriptFor(text){
+ // 求助故事整段交給 Yating，避免每個短句重新起音。保留標點讓語音引擎處理語調。
+ if(idx===4 && app.querySelector('#story') && !text.includes('躲')){
+  const line=text.trim().replace(/\n+/g,'').replaceAll('打了結','打了個結')
+   .replaceAll('：「','，').replace(/[「」]/g,'').replace(/([！？。])，/g,'$1');
+  return [{line,pitch:1,speed:rate}];
+ }
+ return (text.match(/「[^」]+」|[^「」\n]+/g)||[]).map(part=>{
+  // Yating 朗讀稿用同音字提示聲調，畫面保留正字。
+  const line=part.trim().replaceAll('當','噹')
+   .replaceAll('轉過身','轉身').replaceAll('轉頭看','轉過頭去看')
+   .replaceAll('打了結','打了個結').replaceAll('縫','鳳').replaceAll('小便斗','小便抖').replace(/[「」]/g,'').replace(/：$/,'，').replace(/；/g,'。');
+  const pitch=/[？?]$/.test(line)?1.06:/害怕|不敢|擔心|難過|心聲|緊張|壓低/.test(line)?.96:/[！!]$/.test(line)?1.05:part.startsWith('「')?1.03:1;
+  return {line,pitch}
+ }).flatMap(({line,pitch})=>{
+  // 只拆指定詞。用獨立發話避開「躲起」的連讀變調，沿用 onend 接續，不加計時停頓。
+  const units=[];
+  for(const bit of line.split(/(躲)/)){
+   if(bit==='躲')units.push({line:bit,pitch:1,speed:0.88});
+   else if(/[\u3400-\u9fff]/.test(bit)){
+    units.push({line:bit.replace(/^[，。、！？；]+/,''),pitch,speed:rate});
+   }
+  }
+  return units
+ })
+}
+function say(t){
+ if(current?.source===t||(waiting===t&&!yating()))return;
+ silence();
+ const v=yating();
+ if(!v){statusVoice();if(synth){waiting=t;timer=setTimeout(()=>{waiting=''},3500)}return}
+ const job=current={source:t},parts=scriptFor(t);
+ function fail(){if(current===job){current=null;failed=true;statusVoice()}}
+ function play(){
+  if(current!==job)return;
+  if(!parts.length){current=null;return}
+  try{
+   const {line,pitch,speed}=parts.shift(),u=job.u=new SpeechSynthesisUtterance(line);
+   u.lang='zh-TW';u.voice=v;u.rate=speed;u.pitch=pitch;
+   u.onend=()=>{if(job.u===u)play()};u.onerror=()=>{if(job.u===u)fail()};
+   synth.speak(u);
+  }catch{fail()}
+ }
+ failed=false;statusVoice();play()
+}
+synth?.addEventListener?.('voiceschanged',statusVoice);
+window.addEventListener('pagehide',silence);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)silence()});
+statusVoice();
+const stories=['廁所裡，小兔關上隔間的門。小狐狸壓低聲音說：「門下面有條縫。你也想偷看嗎？」','下課時，小熊指著同學的褲子說：「拉一下，一定很好笑！」','小熊跑來問你：「你要不要看我的私人部位？」','朋友圍著小兔喊：「快去搔他癢！」小兔抱住自己，往後退了一步。','下課時，有人碰了你的身體。你覺得很不舒服，就鼓起勇氣找大人幫忙。\n可是，這位大人沒有幫你。你還能找誰呢？','同學拉了你的衣物。你很生氣，心裡想著要不要拉回去。'];
+const outcomes=[['小兔從門裡看見一雙眼睛，嚇得往後退。「不要看！」門外安靜了，他還是不敢出來。','你沒有跟著看。老師過來制止偷看，小兔終於能安心上廁所。','起鬨讓小狐狸以為大家支持偷看，小兔可能更不敢出聲。'],['同學急忙整理衣物，可能感到難堪，也可能跌倒。','笑聲讓拉褲子的人以為可以繼續，同學卻可能很不舒服。','你沒有跟著拉。老師及時制止了小熊，同學鬆了一口氣。'],['小熊明白不用展示身體也能交朋友。','更多同學圍過來，小熊可能失去隱私。','小熊可能以為展示私人部位是交朋友的方法。'],['同學退開了，可能不想再參加遊戲。','你提出玩球，朋友有了不碰觸身體的新玩法。','另一個朋友可能跟著越界，讓同學更不舒服。'],['你想先忍一忍，心裡卻還是很害怕。你沒有做錯。等你準備好了，還可以找人幫忙。','你想自己去理論，卻差點吵了起來。先到安全的地方，請大人來幫忙。','你找到另一位老師。老師陪你到安全的地方，坐下來聽你說。'],['老師有機會協助你，並分別了解每個人的行為。','兩個人可能越拉越生氣，衣物也可能受損。','更多人加入，原本的衝突可能變得更難停止。']];
+const repair=[['馬上停止偷看和起鬨，退開找老師。','再邀朋友去偷看。'],['停止拉扯，給同學空間，找老師。','繼續拉，直到大家笑。'],['停止觀看，保護小熊的隱私，馬上告訴老師。','叫更多人來。'],['停止起鬨，請大家別再搔癢。需要時找老師。','要求同學忍耐。'],['找另一位信任的大人，不必獨自處理。','只能自己忍耐。'],['停手、退開、找老師。','找更多朋友反擊。']];
+const pressure=[["小狐狸說：「大家都去過啦！你不來就不好玩了。」", "我看前面，不看別人。", "轉頭看一下，才不會被笑。", "眼睛看前面。上完廁所，洗手離開，告訴老師。"], ["小熊笑著說：「只拉一下！大家一起被罵也沒關係。」", "停！拉人衣服或褲子並不是遊戲。", "大家都做，我也做。", "馬上收手，退一步。安全時出聲制止，找老師幫忙。"], ["小熊說：「你不看，就不是我的好朋友。」", "不用看，我們還是可以當朋友。", "為了當朋友就看一下。", "轉過身，馬上去告訴老師。"], ["朋友說：「別人都做了，你怕什麼？」", "我不做，我去玩球。", "跟著做，大家才會喜歡我。", "離開起鬨的人，找安全的遊戲。"], ["另一個同學說：「不要再告訴老師了。」", "我想請朋友陪我去找老師。", "先不說了。", "走到安全的地方，找信任的大人。"], ["朋友說：「他先弄你，快弄回去！」", "我很生氣，但我不拉回去。", "拉回去才公平。", "手放下，退開，找老師。"]];
+const motto='停、想、換。手先停、腦袋想、換想法。';
+const scenes=[
+['你看著前面。旁邊的小兔放鬆了肩膀，安心上廁所。','你轉頭看，小兔趕緊轉過身。他怕別人再看，想忍著不上了。','上廁所時，你希望別人看哪裡？','有人再靠近，小兔可能更不安心。'],
+['你立刻收手。小熊聽到「停」，也把手放下了。同學慢慢鬆開抓著褲子的手。','手才一拉，同學就差點跌倒。笑聲停了。','有人正在拉同學的衣褲，怎麼讓他停下來？','大家還在笑，同學卻抓緊衣服，想離開。'],
+['你轉過身，不理會小熊的提議。你馬上跑去告訴老師這件事。','你怕失去朋友，答應看了。小熊也可能擔心被別人看見。','好朋友一定得看嗎？','人越多，小熊越難保有隱私。'],
+['球滾了過來。剛剛退開的同學，也想一起踢球了。','你伸手搔小兔的癢。小兔往後退，小聲說：「我不喜歡。」','大家在笑，他也願意嗎？','叫他忍耐，他可能更難說出感受。'],
+['朋友陪你走到老師身邊。老師說：「謝謝你，讓我知道這件事。我會陪著你。」','你一時說不出來，心裡還很擔心。這不是你的錯。可以請人陪你，或寫下來給大人看。','誰能陪你到安全的地方？','現在不想說也沒關係。你可以指給大人看，請他陪你。'],
+['你把手放下。老師陪你退到一旁，聽你說剛才的事。','你一拉，他也抓緊了。兩個人越來越生氣。','生氣時，怎麼讓自己安全？','更多人拉在一起，有人可能會跌倒。']
+];
+pressure[0][0]='另一天，你站在小便斗前。小狐狸說：「大家都看過旁邊的人了！你敢看嗎？」你知道不該看，卻有點好奇。';
+pressure[1][0]='又下課了。小熊笑著說：「只拉一下！大家一起被罵也沒關係。」你一時想跟著做，手一下就伸了出去。';
+pressure[3][0]='朋友又喊：「別人都做了！你敢不敢？勇敢的人才敢做！」';
+pressure[3][2]='我也來，讓大家知道我很勇敢。';
+pressure[4][3]='先到安全的地方。請一位你信任的人陪你去找老師。';pressure[4][0]='隔天，同學說：「別再跟老師說了。」\n你心裡還有點怕，可以找人陪你一起去向老師求助。';
+pressure[5][0]='想到剛才的事，你的拳頭又握緊了。朋友說：「他先弄你，快弄回去！」';
+function resetView(){silence();window.scrollTo(0,0)}
+function home(){resetView();app.innerHTML=`<article><div class="art">🐰 🐻 🦉</div><h2>今天，我守護自己也尊重你！</h2><p class="feedback"><b>停、想、換</b><br>手先停、腦袋想、換想法。</p><p>偷看、拉衣褲都不是遊戲。遇到越界，立刻停下來，退開找大人。</p><p>點 🔊 聽一聽，點旁邊的字做選擇。</p><div class="actions"><button class="primary" onclick="enter()">開始冒險 →</button><button id="help" onclick="help()">我需要幫忙</button></div><hr><button class="listen" onclick="say('當時，我轉過身，想躲起來。我的喉嚨像打了結。我覺得很不舒服。')">🔊 試聽</button> <button onclick="silence()">停止</button></article>`}
+function enter(){resetView();app.innerHTML=`<article><h2>選一個故事</h2><div class="choices">${data.map((d,i)=>`<button onclick="show(${i})">${i+1}　${d[1].split(' ')[0]} ${d[0]} ${done.has(i)?'✓':''}</button>`).join('')}</div><button id="help" onclick="help()">我需要幫忙</button></article>`}
+function opt(t,fn){return `<div class="choiceRow"><button class="listen" onclick="say(this.nextElementSibling.textContent)" aria-label="聽選項，${t}">🔊</button><button onclick="${fn}">${t}</button></div>`}
+function next(t,fn){return `<button class="primary" onclick="${fn}">${t} →</button>`}
+function panel(title,t,buttons,aid=false){
+ resetView();app.innerHTML=`<article><div class="actions"><button onclick="enter()">選故事</button>${aid?'':'<button id="help" onclick="help()">我需要幫忙</button>'}</div>
+ ${aid?'':`<div class="step"><b>${idx+1} / 6　${data[idx][0]}</b><span>${data[idx][1]}</span></div>`}
+ <h2>${title}</h2><p id="story">${t}</p><div class="actions"><button class="listen" onclick="say(document.querySelector('#story').textContent)">🔊 再聽一次</button><button onclick="silence()">停止</button></div><div class="choices">${buttons}</div></article>`;say(t)
+}
+function help(){panel('你可以找大人幫忙','謝謝你，讓我知道你需要幫忙。你的感受很重要。這個遊戲不會通知老師。請先到安全的地方，找信任的老師或大人陪你。第一位沒有幫忙，可以再找另一位。'+(idx===5?'':'沒能說不，也不是你的錯。'),next('離開故事，回首頁','home()'),true)}
+function show(i){idx=i;panel('你會怎麼做？',stories[i],data[i][3].map((x,j)=>opt(x,`answer(${j})`)).join(''))}
+function answer(j){const ok=j===data[idx][4];panel('接下來發生了什麼？',outcomes[idx][j],ok?next('繼續故事','tempt()'):next('我還能怎麼做？','repairStep()'))}
+function repairStep(){let pairs=repair[idx].map((x,k)=>opt(x,`repairAnswer(${k})`));if(idx%2)pairs.reverse();panel('現在還可以怎麼做？',idx===4?'你值得得到幫助。沒有說不，也不是你的錯。':'先停一下。'+scenes[idx][2],pairs.join(''))}
+function repairAnswer(k){if(k===0)panel('再試一次',pressure[idx][3]+' 你可以這樣說：「'+data[idx][6]+'」',next('繼續故事','tempt()'));else panel('還有其他方法',scenes[idx][3],next('再試一次','repairStep()'))}
+function tempt(){let a=pressure[idx],pairs=[opt(a[1],'temptAnswer(true)'),opt(a[2],'temptAnswer(false)')];if(idx%2)pairs.reverse();panel(idx===4?'還可以找誰？':'朋友又說了……',a[0],pairs.join(''))}
+const reflect=[
+['小兔說：「上次有人偷看。今天一聽到腳步聲，我就不敢上廁所。」','擔心又有人看','覺得丟臉，想躲起來','只看一眼，有什麼關係？','你覺得只是一秒，小兔卻可能整天不敢喝水。','把目光移開，不圍觀、不傳話。請老師幫小兔找安心的地方上廁所。',''],
+['小鹿說：「大家笑的時候，我也笑了。可是隔天一下課，我就抓緊褲子，不敢出去。」','怕衣服又被拉','尷尬，只好跟著笑','他也笑了，一定覺得好玩！','有人緊張也會笑。衣褲被拉過一次，可能讓他好幾天不敢下去玩。','手收回來，讓他整理衣服。別再拿這件事逗人笑，讓他自己決定要不要玩。','看到有人要拉同學的褲子，怎麼立刻制止？'],
+['小熊說：「昨天我以為這樣能交朋友。今天我好怕大家把我的事說出去。」','擔心被取笑','後悔，想有人幫忙','他自己說要給人看呀！','就算原本願意，也能改變心意。好奇不代表可以圍觀。','轉過身，不把小熊的事傳給同學聽。私下告訴老師，請老師幫忙。','朋友又來問看到了什麼，你怎麼保護小熊的隱私？'],
+['小兔說：「上次大家搔我癢，我笑到說不出話。現在一看到他們跑過來，我就想躲。」','怕又被碰','生氣，想自己決定','笑得那麼大聲，怎麼會怕？','被搔癢會笑，心裡卻可能很害怕。身體的反應不等於答應。','勇不勇敢，不是別人說了算。你不必傷害別人來證明自己。就算怕被笑，還是願意說「別再搔他的癢了」，陪小兔去找老師，這也是勇敢。','如果朋友還在起鬨，你可以怎麼幫小兔？'],
+['小鹿說：「我跟大人說了，可是沒人幫我。隔天我想再說一次，喉嚨卻像打了結，怎麼也說不出口。」','害怕又沒人聽','難過，想有人陪','不知道該怎麼幫他','一時不知道怎麼幫也沒關係。小鹿沒有做錯，不用他再證明一次。','陪伴就是最重要的力量。你可以坐在小鹿身邊，聽他說，也可以輕聲問：「要我陪你去找老師嗎？」不用追問細節。保護孩子是大人的責任。','如果小鹿還說不出口，你可以陪他把想說的話寫下來，交給老師。'],
+['小熊說：「昨天他拉我，我氣得拉回去。今天看到他，我還是怕他又來拉我。」','又氣又怕','委屈，想有人聽','拉回去就扯平了吧？','拉回去沒讓害怕消失。先被拉的傷心要有人聽，後來的拉扯也要停。','把手放下，和對方分開。請老師分別聽你們說，不必馬上和好。','下次拳頭握緊時，你可以怎麼鬆手退開？']
+];
+function perspective(){
+ const r=reflect[idx];
+ panel('聽聽他的心聲',r[0]+'\n'+(idx===4?'如果你也想求助，你希望誰陪你？沒能開口也不是你的錯。':'如果事件發生在自己身上呢？你會覺得好玩嗎？'),r.slice(1,4).map((s,j)=>opt(s,'understand('+j+')')).join('')+next('我想靜靜聽','understand(3)'))
+}
+function understand(j){
+ const r=reflect[idx];
+ const lead=j===2?r[4]:j===3?'每個人的感覺都可以不一樣。':('你想到「'+r[j+1]+'」。'+(idx===4?'有人陪，可能更容易開口。':'不替他決定解決的方式。先和他討論，或陪他一起去找老師。'));
+ panel('讓他慢慢安心',[lead,r[5],r[6]].filter(Boolean).join('\n'),next('換個地方試試','tryFirst()'))
+}
+const transfer=[
+ '換衣服時，有人說：「快看，他的門沒關好！」你該怎麼保護對方？',
+ '排隊時，朋友說：「拉一下他的外套，看他會不會嚇一跳！」你的手會怎麼做？',
+ '朋友說：「把剛剛看到的事告訴我，我才跟你玩。」你會怎麼回答？',
+ '朋友說：「你敢不敢搔他的癢？不敢就不能加入！」你想怎麼回答？',
+ '你在走廊想求助，熟悉的老師卻不在。你會去哪裡，找誰陪你？',
+ '有人扯你的帽子，你氣得想扯回去。先做一個讓自己安全的動作。'
+];
+function tryFirst(){
+
+ const controls=idx===0?next('跟著做一次','practice()'):next('做完了，看看示範','practice()')+opt('我想先看示範','practice()');
+ panel('換個地方，自己試一次',transfer[idx],controls)
+}
+function temptAnswer(ok){panel('看看發生了什麼',scenes[idx][ok?0:1],next(ok?'聽聽他的心聲':'試試別的做法',ok?'perspective()':'retry()'))}
+function retry(){panel('現在可以換個做法',['走開，讓小兔安心上廁所。請老師來幫忙。','鬆手，讓同學整理好衣服。請老師看看他有沒有受傷。','轉過身，留給小熊自己的空間，馬上去找老師幫忙。','馬上停止搔癢。告訴朋友：「別再搔小兔的癢了！」再問小兔：「要我陪你去找老師嗎？」','大人有責任幫忙。可以請朋友陪你去找另一位老師。','先鬆手，拉開距離。請老師聽聽你的感受。'][idx],next('聽聽他的心聲','perspective()'))}
+function cue(){return idx===0?'停！偷看不是遊戲。立刻移開視線，退開找老師。':idx===1?'停！拉人衣服或褲子並不是遊戲。':motto}
+const respect='懂得尊重自己和他人身體界限的人，別人也會尊重你。';
+const demo=[
+ '有老師在場時，先把視線移開，請老師提醒同學關好門，讓大家離開門口。\n沒有老師在場時，背對門口，小聲提醒裡面的同學把門關好。安全的話，請大家不要看。有人繼續偷看，就去找老師幫忙。',
+ '停！拉人衣服或褲子並不是遊戲。\n把手收回來，退一步。安全時出聲制止，請老師幫忙。',
+ '朋友想打聽小熊的事。你可以不回答，也不要把事情傳出去。私下告訴老師，請老師幫忙。',
+ '不跟著起鬨。安全時，請朋友停止搔癢。陪小兔走到安全的地方，請老師幫忙。',
+ '先走到有大人的地方。熟悉的老師不在，可以去辦公室找另一位老師，也可以請朋友陪你去。',
+ '把手放下，和對方拉開距離。請老師分別聽你們說。'
+];
+const lines=[
+ ['老師，有人在換衣服，請您幫忙。','門沒關好，請把門關好。我會背過身去。'],
+ ['請停手！我要去找老師。',data[1][6]],
+ ['我不會把別人的私事告訴你。','老師，我想私下跟您說一件事。'],
+ ['我不搔他的癢。不要再逼我了。','小兔，我陪你去找老師，好嗎？'],
+ ['可以陪我去找老師嗎？','老師，有人碰了我。我覺得很不舒服，請您幫幫我。'],
+ [pressure[5][1],data[5][6]]
+];
+function practice(){
+ const protect=idx===4||idx===5?'就算別人沒有尊重你，也不是你的錯。':'';
+ panel('跟著做一次',demo[idx]+'\n'+respect+protect,next('換我說說看','speakUp()'))
+}
+function speakUp(){
+ const [a,b]=lines[idx];
+ panel('試著說，或用手指給大人看',(idx===0?'有老師時，跟老師說：':'')+'「'+a+'」\n'+(idx===0?'沒有老師時，背對門口提醒同學：':'也可以說：')+'「'+b+'」',next('我練習好了','finish()')+opt('再練一次','practice()'))
+}
+function finish(){done.add(idx);panel('把方法帶回下課時間',data[idx][5]+'\n'+(idx===4?'找不到第一位老師，就請人陪你找另一位。':idx===0?'有人換衣服時，移開視線，提醒大家別看。':cue()),next(idx===5?'回到故事選單':'下一個故事',idx===5?'enter()':'show(idx+1)')+opt('再玩一次','show(idx)'))}
+home();
+</script></html>
